@@ -28,4 +28,4 @@ services:
       - key: SEED_ON_START
         value: true
       - key: OTP_IP_HOURLY_LIMIT
-        value: 100
+        value: 40
