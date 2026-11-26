@@ -1,0 +1,16 @@
+import { defineConfig, devices } from "@playwright/test";
+
+// Requires the local stack to be running: Postgres, backend :8000, frontend :3000.
+export default defineConfig({
+  testDir: "./e2e",
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  fullyParallel: false,
+  workers: 1,
+  reporter: "list",
+  use: {
+    baseURL: "http://localhost:3000",
+    trace: "retain-on-failure",
+    ...devices["Desktop Chrome"],
+  },
+});

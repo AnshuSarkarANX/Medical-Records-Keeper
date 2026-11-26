@@ -1,0 +1,60 @@
+# Production-shaped local stack: built images, a dedicated disposable test DB,
+# migrations + demo seed on API start. Mirrors the Render/Vercel setup so the
+# same images can later be moved to a VPS by changing only env vars.
+# Usage: docker compose -f docker-compose.prod.yml up -d --build
+services:
+  db-test:
+    image: postgres:17-alpine
+    container_name: medrec-test-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medrec
+      POSTGRES_PASSWORD: medrec
+      POSTGRES_DB: medrec_test
+    volumes:
+      - medrec_test_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medrec -d medrec_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medrec-api-prod
+    restart: unless-stopped
+    depends_on:
+      db-test:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: staging
+      DEMO_MODE: "true"
+      DATABASE_URL: postgresql+asyncpg://medrec:medrec@db-test:5432/medrec_test
+      SESSION_SECRET: local-prod-session-secret-change-me
+      OTP_HMAC_SECRET: local-prod-otp-secret-change-me
+      FRONTEND_URL: http://localhost:3000
+      COOKIE_SECURE: "false"
+      SEED_ON_START: "true"
+      OTP_IP_HOURLY_LIMIT: 100
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Server-side rewrite target inside the Compose network.
+        API_BASE_URL: http://api:8000
+    container_name: medrec-web-prod
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "3000:3000"
+
+volumes:
+  medrec_test_pgdata:

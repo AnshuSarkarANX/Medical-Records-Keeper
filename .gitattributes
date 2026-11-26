@@ -1,0 +1,6 @@
+# Keep LF in the index and working tree on every platform. The backend entrypoint
+# is a Linux shell script; CRLF would break it inside the Docker/Render image.
+* text=auto eol=lf
+
+# Explicitly protect executable scripts.
+*.sh text eol=lf

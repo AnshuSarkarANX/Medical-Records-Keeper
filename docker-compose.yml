@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: medrec-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medrec
+      POSTGRES_PASSWORD: medrec
+      POSTGRES_DB: medrec
+    ports:
+      - "5432:5432"
+    volumes:
+      - medrec_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medrec -d medrec"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  medrec_pgdata:

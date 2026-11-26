@@ -1,0 +1,31 @@
+# Render Blueprint for the FastAPI backend.
+# The Postgres database is external (Supabase), so there is no `databases:` block.
+# Secrets marked `sync: false` are filled in the Render dashboard on first deploy.
+services:
+  - type: web
+    name: medrec-api
+    env: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: staging
+      - key: DEMO_MODE
+        value: true
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OTP_HMAC_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: COOKIE_SECURE
+        value: true
+      - key: SEED_ON_START
+        value: true
+      - key: OTP_IP_HOURLY_LIMIT
+        value: 100
