@@ -413,6 +413,7 @@ textarea {
   font-weight: 600;
   letter-spacing: -0.02em;
   margin: 0 0 2rem;
+  text-align: center;
 }
 
 .portfolio-display {
@@ -476,53 +477,50 @@ textarea {
   }
 }
 
-.portfolio-path {
+.step-progress {
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  gap: 3rem;
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
 }
 
-.path-rail {
-  position: relative;
-  min-height: 26rem;
-  width: 6rem;
+.step-progress-cell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.9rem 0 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
 }
 
-.path-rail svg {
-  width: 100%;
-  height: 100%;
-  min-height: 26rem;
-  overflow: visible;
+.step-progress-cell[data-reached="true"] {
+  border-top-color: var(--ink);
+  color: var(--ink);
 }
 
-.path-line {
-  fill: none;
-  stroke: var(--rule-strong);
-  stroke-width: 2;
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--path-progress, 0));
-  transition: stroke-dashoffset 160ms linear;
+.step-progress-name {
+  font: 12px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.path-stop circle:first-child {
-  fill: var(--paper);
-  stroke: var(--rule-strong);
-  stroke-width: 1;
-  transition: stroke 200ms ease-out;
+.step-progress-rule {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.path-stop circle:last-child {
-  fill: transparent;
-  transition: fill 200ms ease-out;
-}
-
-.path-stop[data-reached="true"] circle:first-child {
-  stroke: var(--moss);
-}
-
-.path-stop[data-reached="true"] circle:last-child {
-  fill: var(--moss);
+.step-progress-cell[data-reached="true"] .step-progress-rule {
+  transform: scaleX(1);
 }
 
 .flow-list {
@@ -582,6 +580,44 @@ textarea {
   border-top: 1px solid var(--rule-strong);
   background: var(--paper-2);
   padding: 2.5rem;
+}
+
+.feature-rail-grid {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.feature-index {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.feature-index-button {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.65rem 0;
+  text-align: left;
+  cursor: pointer;
+  font: 11px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.feature-index-button[data-active="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.feature-panel {
+  min-width: 0;
 }
 
 .feature-rail-top {
@@ -735,8 +771,7 @@ textarea {
     opacity: 1;
   }
 
-  .path-line,
-  .flow-row::before,
+  .step-progress-rule,
   .reveal-circle {
     transition: none;
   }
@@ -839,13 +874,9 @@ textarea {
     font-size: 2.8rem;
   }
 
-  .portfolio-path {
+  .step-progress {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .path-rail {
-    display: none;
+    gap: 0.5rem;
   }
 
   .flow-row {
@@ -859,19 +890,17 @@ textarea {
     grid-row: auto;
   }
 
-  .path-rail {
-    min-height: 6rem;
-    width: 100%;
-  }
-
-  .path-rail svg {
-    min-height: 6rem;
-    transform: rotate(90deg);
-    transform-origin: center;
-  }
-
   .feature-rail {
     padding: 1.5rem;
+  }
+
+  .feature-rail-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .feature-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .portal-mark-grid {

@@ -613,6 +613,18 @@ Demo-essential only. Split into small parts.
 - **Done:** Lint, 16 unit tests, build, 12 E2E tests, and detector pass. Captured desktop/mobile and hover screenshots. Production containers paused during verification and restarted afterward.
 - **Next:** None. Deploy configs remain deferred.
 
+### 2026-11-27 — Front page simplifications
+
+- **Change:** Centered section headings, removed Design demands, replaced the path animation with a simple step-progress ledger, and rebuilt the feature slider.
+- **How:**
+  - All `portfolio-section` headings are centered.
+  - Design demands block and its data removed from the front page.
+  - `RecordPath` replaced by `RecordFlow`: three clickable step cells with hairline progress rules and Recorded / Pending states based on scroll position.
+  - `FeatureRail` now has a six-item index list, active numbering, arrow controls with authored SVG arrows, mono counter, and progress rule.
+  - Added `E2E_BASE_URL` override to Playwright config for clean-port verification.
+- **Done:** Lint, 16 unit tests, build, front-page E2E, and detector pass; desktop/mobile/slider screenshots reviewed. Full API-driven E2E was blocked by a Microsoft tunnel intercepting localhost `/api` routes, not by app code.
+- **Next:** Re-run full E2E when localhost `/api` routing is restored.
+
 ### 2026-11-24 — Clear OTP state and hard-navigate on logout
 
 - **Change:** Login pages no longer restore an old demo OTP/code after logout.
