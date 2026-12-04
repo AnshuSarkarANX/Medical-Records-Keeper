@@ -968,3 +968,69 @@ textarea {
     padding: 0;
   }
 }
+
+.home-landing {
+  max-width: 80rem;
+  --paper-2: #eaece1;
+  --ink: #28342a;
+  --muted: #4e5b50;
+  --rule: #b8c0ad;
+  --rule-strong: #7d8d7b;
+}
+
+.home-landing .portfolio-hero {
+  min-height: 0;
+  padding: clamp(1.5rem, 5vw, 4rem) 0;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+}
+
+.home-landing .portfolio-section {
+  min-height: 0;
+  padding: clamp(2.5rem, 7vw, 6rem) 0;
+}
+
+.home-landing .portfolio-section h2 {
+  text-align: start;
+}
+
+.home-landing .portfolio-hero .portfolio-section {
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.home-landing .flow-row {
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+}
+
+.home-landing .flow-row .ledger-meta {
+  grid-column: 1 / -1;
+  grid-row: auto;
+}
+
+.home-landing .flow-row .status {
+  justify-self: start;
+  grid-column: 1 / -1;
+  grid-row: auto;
+}
+
+.home-landing .step-progress {
+  gap: 0.5rem;
+}
+
+.home-landing .step-progress-cell {
+  padding-inline: 0.25rem;
+}
+
+.home-landing .portal-mark-grid {
+  justify-content: start;
+  gap: 1rem;
+}
+
+@media (max-width: 880px) {
+  .home-landing .portfolio-hero {
+    grid-template-columns: 1fr;
+  }
+}

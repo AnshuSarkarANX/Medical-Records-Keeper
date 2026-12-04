@@ -172,3 +172,7 @@ No rounded corners anywhere (`0px`). Controls use bottom rules instead of boxes:
 - Put identity facts in the summary strip — they belong in detail ledgers.
 - Use locale date formats, AM/PM, or mixed numeral styles.
 - Spend oxide red on anything except expiry, revocation, or removal.
+
+### Landing-page alternative
+
+**Consent Walkthrough.** The first viewport pairs the product introduction with the real Request, Approve and Record walkthrough in a sage inset. Illustrated portal links follow the walkthrough. The existing steps and feature controls remain interactive.
