@@ -5,7 +5,7 @@ import { RecordFlow } from "@/components/record-flow";
 
 export default function Home() {
   return (
-    <main className="page">
+    <main className="page home-landing">
       <section className="portfolio-hero">
         <div>
           <h1 className="portfolio-display">Medical Record Keeper</h1>
@@ -17,16 +17,16 @@ export default function Home() {
         <LedgerFigure />
       </section>
 
+      <section className="portfolio-section">
+        <h2>Enter the portals</h2>
+        <PortalMarks />
+      </section>
+
       <RecordFlow />
 
       <section className="portfolio-section">
         <h2>What the ledger keeps</h2>
         <FeatureRail />
-      </section>
-
-      <section className="portfolio-section">
-        <h2>Enter the portals</h2>
-        <PortalMarks />
       </section>
     </main>
   );

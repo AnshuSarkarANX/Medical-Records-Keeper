@@ -172,3 +172,7 @@ No rounded corners anywhere (`0px`). Controls use bottom rules instead of boxes:
 - Put identity facts in the summary strip — they belong in detail ledgers.
 - Use locale date formats, AM/PM, or mixed numeral styles.
 - Spend oxide red on anything except expiry, revocation, or removal.
+
+### Landing-page alternative
+
+**Open Index.** Start with the existing Ledger illustration and move both portal entrances directly below it. A continuous ruled directory and compact content sections make the entrance useful for returning visitors. The page uses the existing paper, ink and Archivo tokens.
