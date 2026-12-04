@@ -968,3 +968,53 @@ textarea {
     padding: 0;
   }
 }
+
+.home-landing {
+  max-width: none;
+  padding-top: 0;
+  --showcase-blue: #143f58;
+  --showcase-paper: #f4f8f9;
+}
+
+.home-landing .portfolio-hero {
+  margin-inline: -1.5rem;
+  padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 9vw, 10rem);
+  grid-template-columns: 1fr;
+  justify-items: center;
+  min-height: min(52rem, 90svh);
+  gap: 2.5rem;
+  text-align: center;
+  background: var(--showcase-blue);
+  color: var(--showcase-paper);
+  --muted: #d1e7ee;
+}
+
+.home-landing .portfolio-display {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  text-wrap: balance;
+}
+
+.home-landing .portfolio-lede {
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+
+.home-landing .portfolio-figure {
+  max-width: 23rem;
+}
+
+.home-landing > .portfolio-section {
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  min-height: 0;
+  padding: clamp(3rem, 9vw, 7rem) 0;
+}
+
+.home-landing .portal-mark-grid {
+  gap: 1.5rem;
+}
+
+.home-landing .portal-tile {
+  background: var(--showcase-paper);
+  border-color: #7a97a5;
+}

@@ -172,3 +172,7 @@ No rounded corners anywhere (`0px`). Controls use bottom rules instead of boxes:
 - Put identity facts in the summary strip — they belong in detail ledgers.
 - Use locale date formats, AM/PM, or mixed numeral styles.
 - Spend oxide red on anything except expiry, revocation, or removal.
+
+### Landing-page alternative
+
+**Record Plate.** The public entry pairs a centered title with a blue field and a light ledger diagram. Smaller reading sections on paper follow the first viewport. Portal tiles use a cool paper tint to echo the opening.

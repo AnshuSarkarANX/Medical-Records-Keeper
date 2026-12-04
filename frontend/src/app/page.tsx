@@ -5,7 +5,7 @@ import { RecordFlow } from "@/components/record-flow";
 
 export default function Home() {
   return (
-    <main className="page">
+    <main className="page home-landing">
       <section className="portfolio-hero">
         <div>
           <h1 className="portfolio-display">Medical Record Keeper</h1>
