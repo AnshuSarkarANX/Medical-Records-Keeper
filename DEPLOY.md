@@ -89,7 +89,8 @@ committed. Key deploy files are `render.yaml` at the repo root, `backend/Dockerf
 1. **New → Blueprint**, connect the repo. Render detects root `render.yaml`.
 2. Fill the two secrets when prompted:
    - `DATABASE_URL` — the Supabase URL from step 1.
-   - `FRONTEND_URL` — your expected Vercel URL, e.g. `https://<project>.vercel.app`.
+   - `FRONTEND_URLS` — comma-separated frontend origins, e.g.
+     `https://<project>.vercel.app,http://localhost:3000`.
 3. `SESSION_SECRET` and `OTP_HMAC_SECRET` are generated automatically. The other
    values (`DEMO_MODE=true`, `SEED_ON_START=true`, `COOKIE_SECURE=true`, etc.) come
    from `render.yaml`.
@@ -127,9 +128,9 @@ take several seconds. That is expected.
    No trailing `/api`. `next.config.ts` bakes this into the `/api/:path*`
    rewrite at **build time**, so it must exist before you click Deploy.
 4. Deploy. The URL becomes `https://<project>.vercel.app` (or your custom domain).
-5. Go back to Render → `medrec-api` → **Environment**, set `FRONTEND_URL` to the
-   real Vercel URL, and redeploy. This is required because the API's origin guard
-   and CORS allow-list use `FRONTEND_URL`.
+5. Go back to Render → `medrec-api` → **Environment**, set `FRONTEND_URLS` to the
+   real Vercel URL (or a comma-separated list of frontend URLs), and redeploy. This is required because the API's origin guard
+   and CORS allow-list use `FRONTEND_URLS`.
 
 Order matters: Render needs the frontend URL; Vercel needs the backend URL. Use the
 predicted Vercel domain in step 3, then correct it in step 5.
@@ -147,7 +148,7 @@ predicted Vercel domain in step 3, then correct it in step 5.
    and issue a prescription.
 5. Revoke access from the patient portal and confirm the provider is blocked.
 
-If a state-changing action returns `403 origin_not_allowed`, `FRONTEND_URL` on
+If a state-changing action returns `403 origin_not_allowed`, `FRONTEND_URLS` on
 Render does not match the exact browser origin — fix it and redeploy.
 
 ---
@@ -230,7 +231,7 @@ Reset it with `docker compose -f docker-compose.prod.yml down -v`.
 | `DATABASE_URL` | local Postgres | Supabase `+asyncpg` URL + `?ssl=require` | App + Alembic connection |
 | `SESSION_SECRET` | dev placeholder | generated secret | Session token hashing |
 | `OTP_HMAC_SECRET` | dev placeholder | generated secret | OTP code hashing |
-| `FRONTEND_URL` | `http://localhost:3000` | Vercel URL | CORS + origin guard |
+| `FRONTEND_URLS` | `http://localhost:3000` | Comma-separated frontend URLs | CORS + origin guard |
 | `COOKIE_SECURE` | `false` | `true` | HTTPS-only cookies |
 | `SEED_ON_START` | `false` | `true` | Idempotent demo seed at startup |
 | `OTP_IP_HOURLY_LIMIT` | `500` | `100` | OTP abuse limit |
@@ -246,8 +247,8 @@ Reset it with `docker compose -f docker-compose.prod.yml down -v`.
   the local Compose stack uses `false` on purpose.
 - **SSL / `sslmode` errors** — use `?ssl=require` in `DATABASE_URL` (not
   `sslmode=require`). The app needs `ssl`; Alembic translates it.
-- **`403 origin_not_allowed`** — `FRONTEND_URL` must exactly match the browser
-  origin, including `https://` and no trailing slash.
+- **`403 origin_not_allowed`** — one of the comma-separated `FRONTEND_URLS` values
+  must match the browser origin, including `https://` and no path.
 - **`no_active_grant`** — expected after revocation or grant expiry; request and
   approve access again. The seeded visit/prescription are visible to the patient
   without a grant.
