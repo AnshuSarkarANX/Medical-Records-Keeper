@@ -9,14 +9,7 @@ from app.core.config import settings
 from app.core.db import engine
 from app.core.errors import AppError
 
-ALLOWED_ORIGINS = {
-    settings.frontend_url,
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
-    "*"
-}
+ALLOWED_ORIGINS = set(settings.allowed_origins)
 
 
 @asynccontextmanager
@@ -33,7 +26,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_url],
+    allow_origins=list(settings.allowed_origins),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

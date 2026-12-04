@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     session_secret: str = "dev-session-secret-change-me"
     otp_hmac_secret: str = "dev-otp-secret-change-me"
     frontend_url: str = "http://localhost:3000"
+    frontend_urls: str | None = None
 
     api_prefix: str = "/api/v1"
 
@@ -55,6 +56,20 @@ class Settings(BaseSettings):
             query=query,
         )
         return url.render_as_string(hide_password=False)
+
+    @property
+    def allowed_origins(self) -> tuple[str, ...]:
+        """Return the configured frontend origins for CORS and origin checks.
+
+        FRONTEND_URLS takes a comma-separated list and takes precedence over
+        the legacy single-value FRONTEND_URL setting.
+        """
+        raw_origins = self.frontend_urls if self.frontend_urls else self.frontend_url
+        return tuple(
+            origin.strip().rstrip("/")
+            for origin in raw_origins.split(",")
+            if origin.strip()
+        )
 
 
 @lru_cache
